@@ -1,0 +1,66 @@
+{
+  "users": {
+    "gv_toan": {
+      "password": "toan123",
+      "role": "teacher",
+      "name": "Nguyễn Thị Mai"
+    },
+    "gv_tin": {
+      "password": "tin123",
+      "role": "teacher",
+      "name": "Nguyễn Van A"
+    },
+    "gv_van": {
+      "password": "van123",
+      "role": "teacher",
+      "name": "Nguyễn B"
+    },
+    "gv_anh": {
+      "password": "anh123",
+      "role": "teacher",
+      "name": "Nguyễn C"
+    },
+    "gv_vatli": {
+      "password": "vatli123",
+      "role": "teacher",
+      "name": "Nguyễn D"
+    }
+  },
+  "students": {
+    "test": {
+      "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "name": "AI ",
+      "class": "10a1",
+      "phone": "0293726364",
+      "created_at": "2026-01-11T12:14:08.858477"
+    },
+    "test1": {
+      "password": "8bb0cf6eb9b17d0f7d22b456f121257dc1254e1f01665370476383ea776df414",
+      "name": "test2",
+      "class": "11a1",
+      "phone": "0293726365",
+      "created_at": "2026-01-15T11:50:14.059012"
+    },
+    "test3": {
+      "password": "dec4e7ad1c8dcd3db3100a808c2404b557f79e5b3612dae0fb64160095f2de85",
+      "name": "hhh",
+      "class": "12a3",
+      "phone": "0293726366",
+      "created_at": "2026-01-15T15:12:39.841710"
+    },
+    "test12": {
+      "password": "8bb0cf6eb9b17d0f7d22b456f121257dc1254e1f01665370476383ea776df414",
+      "name": "vna",
+      "class": "12a",
+      "phone": "0293726377",
+      "created_at": "2026-01-15T15:14:01.673845"
+    },
+    "minh": {
+      "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "name": "kkkk",
+      "class": "9a2",
+      "phone": "0293726378",
+      "created_at": "2026-01-17T21:27:17.207469"
+    }
+  }
+}

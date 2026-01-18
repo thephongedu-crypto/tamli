@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giao vien - MINDBUDDY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        
+        .navbar h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .navbar a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .page-header {
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .page-header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .total-students-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: white;
+        }
+
+        .total-students-icon {
+            font-size: 4rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .total-students-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+        }
+
+        .total-students-content .count {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .stat-card p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stat-normal { border-top: 4px solid #27ae60; }
+        .stat-normal h3 { color: #27ae60; }
+
+        .stat-stress { border-top: 4px solid #3498db; }
+        .stat-stress h3 { color: #3498db; }
+
+        .stat-anxiety { border-top: 4px solid #f39c12; }
+        .stat-anxiety h3 { color: #f39c12; }
+
+        .stat-depression { border-top: 4px solid #e67e22; }
+        .stat-depression h3 { color: #e67e22; }
+
+        .stat-crisis { border-top: 4px solid #e74c3c; }
+        .stat-crisis h3 { color: #e74c3c; }
+        
+        .alert-count {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .alert-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 6px solid #e74c3c;
+            transition: all 0.3s;
+        }
+        
+        .alert-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .alert-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f8f9fa;
+        }
+        
+        .alert-header h3 {
+            font-size: 1.5rem;
+            color: #e74c3c;
+        }
+        
+        .alert-badge {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .info-item strong {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .info-item p {
+            color: #495057;
+            font-size: 1.05rem;
+        }
+
+        .status-detail {
+            background: #fff9e6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 3px solid #f39c12;
+        }
+
+        .status-detail p {
+            color: #856404;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .keyword {
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .btn-intervene {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-intervene:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .no-alerts {
+            background: white;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .no-alerts .icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .no-alerts h3 {
+            color: #27ae60;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .no-alerts p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .student-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid;
+            transition: all 0.3s;
+        }
+
+        .student-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .student-item h4 {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .student-item p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0.3rem 0;
+        }
+        
+        .timestamp {
+            color: #95a5a6;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ecf0f1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1> Bảng điều khiển Giáo viên</h1>
+        <div class="navbar-right">
+            <span>{{ name }}</span>
+            <a href="{{ url_for('logout') }}">Đăng xuất</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h2>
+                 Thống kê Tâm lý Học sinh
+            </h2>
+            <p>Tổng quan tình trạng tâm lý của tất cả học sinh</p>
+        </div>
+
+        <div class="total-students-card">
+            <div class="total-students-icon">👥</div>
+            <div class="total-students-content">
+                <h3>Tổng số học sinh đã đăng ký</h3>
+                <div class="count">{{ total_students }}</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card stat-normal">
+                <p>😊 Bình thường</p>
+                <h3>{{ stats.normal }}</h3>
+            </div>
+            <div class="stat-card stat-stress">
+                <p>😰 Căng thẳng</p>
+                <h3>{{ stats.stress }}</h3>
+            </div>
+            <div class="stat-card stat-anxiety">
+                <p>😟 Lo âu</p>
+                <h3>{{ stats.anxiety }}</h3>
+            </div>
+            <div class="stat-card stat-depression">
+                <p>😢 Trầm cảm</p>
+                <h3>{{ stats.depression }}</h3>
+            </div>
+            <div class="stat-card stat-crisis">
+                <p>🆘 Nguy kịch</p>
+                <h3>{{ stats.crisis }}</h3>
+            </div>
+        </div>
+
+        <div class="page-header">
+            <h2>
+                Cảnh báo Khẩn cấp
+                {% if alert_students %}
+                <span class="alert-count">{{ alert_students|length }} trường hợp</span>
+                {% endif %}
+            </h2>
+            <p>Học sinh cần can thiệp tâm lý ngay lập tức</p>
+        </div>
+        
+        {% if alert_students %}
+            {% for student in alert_students %}
+            <div class="alert-card">
+                <div class="alert-header">
+                    <h3> Trường hợp khẩn cấp</h3>
+                    <span class="alert-badge">CẦN XỬ LÝ NGAY</span>
+                </div>
+                
+                <div class="student-info">
+                    <div class="info-item">
+                        <strong>Mã học sinh</strong>
+                        <p>{{ student.id }}</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Họ và tên</strong>
+                        <p>{{ student.info.name }}</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Lớp</strong>
+                        <p>{{ student.info.class }}</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Số điện thoại</strong>
+                        <p>{{ student.info.phone }}</p>
+                    </div>
+                </div>
+                
+                {% if student.alert_reason %}
+                <div class="status-detail">
+                    <p><strong>Lý do cảnh báo:</strong> {{ student.alert_reason }}</p>
+                </div>
+                {% endif %}
+
+                {% if student.keywords %}
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="color: #c0392b; font-size: 0.9rem;">Từ khóa phát hiện:</strong>
+                    <div class="keywords">
+                        {% for status, kw_list in student.keywords.items() %}
+                            {% for keyword in kw_list %}
+                            <span class="keyword">{{ keyword }}</span>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <a href="{{ url_for('teacher_intervene', student_id=student.id) }}" class="btn-intervene">
+                    <span>🆘 Can thiệp ngay lập tức</span>
+                </a>
+                
+                {% if student.last_message_time %}
+                <div class="timestamp">
+                    Tin nhắn cuối: {{ student.last_message_time }} | Tổng tin nhắn: {{ student.total_messages }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-alerts">
+                <div class="icon"></div>
+                <h3>Tuyệt vời!</h3>
+                <p>Hiện tại không có cảnh báo khẩn cấp nào</p>
+                <p style="margin-top: 1rem; font-size: 0.95rem;">Tất cả học sinh đang ở trạng thái tâm lý ổn định.</p>
+            </div>
+        {% endif %}
+
+        <div class="section-card">
+            <h3 style="color: #27ae60;">😊 Học sinh Bình thường ({{ stats.normal }})</h3>
+            {% if students.normal %}
+            <div class="student-grid">
+                {% for student in students.normal %}
+                <div class="student-item" style="border-left-color: #27ae60;">
+                    <h4>{{ student.info.name }}</h4>
+                    <p>Mã: {{ student.id }}</p>
+                    <p>Lớp: {{ student.info.class }}</p>
+                    <p>Tin nhắn: {{ student.total_messages }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #7f8c8d;">Không có học sinh nào</p>
+            {% endif %}
+        </div>
+
+        <div class="section-card">
+            <h3 style="color: #3498db;">😰 Học sinh Căng thẳng ({{ stats.stress }})</h3>
+            {% if students.stress %}
+            <div class="student-grid">
+                {% for student in students.stress %}
+                <div class="student-item" style="border-left-color: #3498db;">
+                    <h4>{{ student.info.name }}</h4>
+                    <p>Mã: {{ student.id }}</p>
+                    <p>Lớp: {{ student.info.class }}</p>
+                    <p>Tin nhắn: {{ student.total_messages }}</p>
+                    {% if student.alert_reason %}
+                    <p style="color: #3498db; margin-top: 0.5rem; font-weight: 600;">{{ student.alert_reason }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #7f8c8d;">Không có học sinh nào</p>
+            {% endif %}
+        </div>
+
+        <div class="section-card">
+            <h3 style="color: #f39c12;">😟 Học sinh Lo âu ({{ stats.anxiety }})</h3>
+            {% if students.anxiety %}
+            <div class="student-grid">
+                {% for student in students.anxiety %}
+                <div class="student-item" style="border-left-color: #f39c12;">
+                    <h4>{{ student.info.name }}</h4>
+                    <p>Mã: {{ student.id }}</p>
+                    <p>Lớp: {{ student.info.class }}</p>
+                    <p>Tin nhắn: {{ student.total_messages }}</p>
+                    {% if student.alert_reason %}
+                    <p style="color: #f39c12; margin-top: 0.5rem; font-weight: 600;">{{ student.alert_reason }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #7f8c8d;">Không có học sinh nào</p>
+            {% endif %}
+        </div>
+
+        <div class="section-card">
+            <h3 style="color: #e67e22;">😢 Học sinh Trầm cảm ({{ stats.depression }})</h3>
+            {% if students.depression %}
+            <div class="student-grid">
+                {% for student in students.depression %}
+                <div class="student-item" style="border-left-color: #e67e22;">
+                    <h4>{{ student.info.name }}</h4>
+                    <p>Mã: {{ student.id }}</p>
+                    <p>Lớp: {{ student.info.class }}</p>
+                    <p>Tin nhắn: {{ student.total_messages }}</p>
+                    {% if student.alert_reason %}
+                    <p style="color: #e67e22; margin-top: 0.5rem; font-weight: 600;">{{ student.alert_reason }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #7f8c8d;">Không có học sinh nào</p>
+            {% endif %}
+        </div>
+
+        <div class="section-card">
+            <h3 style="color: #e74c3c;">🆘 Học sinh Nguy kịch ({{ stats.crisis }})</h3>
+            {% if students.crisis %}
+            <div class="student-grid">
+                {% for student in students.crisis %}
+                <div class="student-item" style="border-left-color: #e74c3c; background: #fff5f5;">
+                    <h4>{{ student.info.name }}</h4>
+                    <p>Mã: {{ student.id }}</p>
+                    <p>Lớp: {{ student.info.class }}</p>
+                    <p>Số điện thoại: {{ student.info.phone }}</p>
+                    <p>Tin nhắn: {{ student.total_messages }}</p>
+                    {% if student.alert_reason %}
+                    <p style="color: #e74c3c; margin-top: 0.5rem; font-weight: 600;">{{ student.alert_reason }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #7f8c8d;">Không có học sinh nào</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
